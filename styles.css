@@ -629,3 +629,89 @@ h1 {
     font-size: 0.72rem;
   }
 }
+
+
+/* ── ワンポイント・メモ ───────────────────── */
+.tips-panel {
+  margin: 26px 0 0;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-left: 4px solid #c2410c;
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.tips-heading {
+  margin: 0 0 12px;
+  font-size: 0.98rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.tips-sub {
+  margin-left: 8px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.tips-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.tip-item {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.tip-source {
+  flex: 0 0 auto;
+  font-size: 0.7rem;
+  color: #c2410c;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+
+.tip-badge {
+  margin-left: 8px;
+  font-size: 0.75em;
+}
+
+@media (max-width: 560px) {
+  .tip-item {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+/* ── Step Image Carousel (3컷 정지 이미지 슬라이드) ───────────────────── */
+.step-card { margin: 20px 0 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-strong); overflow: hidden; }
+.step-stage { position: relative; aspect-ratio: 16 / 9; background: #fbfaf4; line-height: 0; }
+.step-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .25s ease; line-height: normal; }
+.step-img.active { opacity: 1; }
+.step-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: .8rem; line-height: 1; color: var(--ink); background: rgba(255, 255, 255, .78); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; padding: 0; }
+.step-arrow:hover { border-color: var(--accent); color: var(--accent); }
+.step-prev { left: 10px; }
+.step-next { right: 10px; }
+.step-bar { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .4); }
+.step-tabs { display: flex; gap: 4px; min-width: 0; }
+.step-tab { font: inherit; font-size: .7rem; font-weight: 600; line-height: 1; color: var(--muted); background: rgba(255, 255, 255, .72); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; cursor: pointer; white-space: nowrap; }
+.step-tab:hover { border-color: var(--accent); color: var(--accent); }
+.step-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.step-auto { font: inherit; font-size: .7rem; font-weight: 700; line-height: 1; color: var(--ink); background: rgba(255, 255, 255, .72); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; cursor: pointer; margin-left: auto; white-space: nowrap; }
+.step-auto:hover { border-color: var(--accent); color: var(--accent); }
+.step-auto[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+@media (max-width: 640px) {
+  .step-bar { flex-wrap: wrap; }
+  .step-tabs { width: 100%; order: 3; justify-content: flex-start; }
+  .step-tab { font-size: .66rem; padding: 5px 8px; }
+}

@@ -30,8 +30,28 @@
         <div class="flow-copy">
           <p class="eyebrow" data-type-label></p>
           <h1 id="page-title" data-title></h1>
+
+          <section class="step-card" data-step-card hidden aria-label="ステップ画像">
+            <div class="step-stage" data-step-stage>
+              <button type="button" class="step-arrow step-prev" data-step-prev aria-label="前のステップ">◀</button>
+              <button type="button" class="step-arrow step-next" data-step-next aria-label="次のステップ">▶</button>
+            </div>
+            <div class="step-bar">
+              <div class="step-tabs" data-step-tabs role="tablist" aria-label="ステップ選択">
+                <button type="button" class="step-tab" data-step-tab="0" role="tab">① セットアップ</button>
+                <button type="button" class="step-tab" data-step-tab="1" role="tab">② アクション</button>
+                <button type="button" class="step-tab" data-step-tab="2" role="tab">③ フィニッシュ</button>
+              </div>
+              <button type="button" class="step-auto" data-step-auto aria-pressed="false">▶ 自動再生</button>
+            </div>
+          </section>
+
           <p class="lead" data-summary></p>
           <dl class="facts" data-facts></dl>
+        <section class="tips-panel" data-tips-panel hidden aria-label="ワンポイント・メモ">
+          <h2 class="tips-heading">💡 ワンポイント・メモ<span class="tips-sub">（実戦ポイント）</span></h2>
+          <ul class="tips-list" data-tips-list></ul>
+        </section>
         </div>
 
         <aside class="branch-panel" aria-label="次の選択肢">
@@ -41,6 +61,7 @@
     </main>
 
     <script src="workflows.js"></script>
+    <script src="steps.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

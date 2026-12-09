@@ -14,6 +14,8 @@
     typeLabel: document.querySelector("[data-type-label]"),
     summary: document.querySelector("[data-summary]"),
     facts: document.querySelector("[data-facts]"),
+    tipsPanel: document.querySelector("[data-tips-panel]"),
+    tipsList: document.querySelector("[data-tips-list]"),
     flowCopy: document.querySelector(".flow-copy"),
     branchPanel: document.querySelector(".branch-panel"),
     branchLabel: document.querySelector("[data-branch-label]"),
@@ -71,7 +73,7 @@
       groupNodes.forEach((node) => {
         const option = document.createElement("option");
         option.value = node.id;
-        option.textContent = node.label;
+        option.textContent = hasTips(node) ? `${node.label} 💡` : node.label;
         option.selected = node.id === currentId;
         optgroup.append(option);
       });
@@ -241,6 +243,12 @@
       relation.textContent = edge.relation || typeById.get(target.type)?.label || "移行";
 
       copy.append(title, summary);
+      if (hasTips(target)) {
+        const badge = document.createElement("span");
+        badge.className = "tip-badge";
+        badge.textContent = "💡";
+        title.appendChild(badge);
+      }
       link.append(indexEl, copy, relation);
       dom.branchPanel.append(link);
     });
@@ -254,6 +262,31 @@
     dom.drawing.innerHTML = drawing.markup;
   }
 
+  function hasTips(node) {
+    return Array.isArray(node.tips) && node.tips.length > 0;
+  }
+
+  function renderTips(node) {
+    dom.tipsList.textContent = "";
+    if (!hasTips(node)) {
+      dom.tipsPanel.hidden = true;
+      return;
+    }
+    for (const tip of node.tips) {
+      const item = document.createElement("li");
+      item.className = "tip-item";
+      const source = document.createElement("span");
+      source.className = "tip-source";
+      source.textContent = tip.source || "";
+      const text = document.createElement("span");
+      text.className = "tip-text";
+      text.textContent = tip.text || "";
+      item.append(source, text);
+      dom.tipsList.appendChild(item);
+    }
+    dom.tipsPanel.hidden = false;
+  }
+
   function renderNode(node) {
     const group = groupById.get(node.group);
     const type = typeById.get(node.type);
@@ -264,12 +297,14 @@
     dom.summary.textContent = node.summary;
     dom.typeLabel.textContent = type?.label || "ノード";
     dom.groupLabel.textContent = group?.label || "柔術";
-    dom.nodeLabel.textContent = node.label;
+    dom.nodeLabel.textContent = hasTips(node) ? `${node.label} 💡` : node.label;
     dom.ghostWord.textContent = node.backgroundWord || node.label;
     dom.ghostWord.className = `ghost-word ${node.ghostClass || "ghost-cjk"}`.trim();
 
     renderDrawing(node);
+    if (window.renderStepCarousel) window.renderStepCarousel(node.id);
     renderFacts(node);
+    renderTips(node);
     renderDetails(node);
     renderBranches(node);
     renderPicker(node.id);
